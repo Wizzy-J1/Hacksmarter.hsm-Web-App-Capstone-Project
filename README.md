@@ -48,7 +48,7 @@ The following activities were performed:
 ## Risk Ratings
 **Critical (9.0-10.0)**: Authentication bypass, Admin API Key, SQL Injection, Stored XSS, File upload leading to RCE.
 
-**High (7.0-8.9)**: Path traversal
+**High (7.0-8.9)**: Exposed development/Staging environment, Path traversal.
 
 **Medium (4.0-6.9)**: Exposed CI/CD build log, IDOR with sensitive data, Reflected XSS, Open redirect, Lack of rate limiting, Session fixation.
 
