@@ -1,5 +1,5 @@
 ## Executive Summary
-A web application penetration test was conducted on hacksmarter.hsm for HackSmarter Organization between 14th December, 2026 and 21st December, 2026. Testing was performed by Abhulimen Wisdom.
+A web application penetration test was conducted on **hacksmarter.hsm** for **HackSmarter Organization** between 14th December, 2026 and 21st December, 2026. Testing was performed by **Abhulimen Wisdom**.
 The assessment covered authentication, authorization, input validation, session management, business logic, API security, and client-side controls. Testing followed the OWASP Testing Guide v4 and OWASP Top 10 frameworks.
 
 
