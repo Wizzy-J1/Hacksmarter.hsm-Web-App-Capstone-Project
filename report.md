@@ -22,7 +22,8 @@ Observe the vulnerability.
 ## Supporting Evidence
 Screenshot 1: Initial Observation
 
-!Screenshot 1
+<img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/e58de08e-1611-4de4-9c92-6d4b6697647d" />
+
 
 Screenshot 2: Vulnerability Demonstration
 
