@@ -1,1 +1,46 @@
 
+Vulnerability Report
+## 1. Vulnerability Title
+
+[Enter vulnerability name]
+
+
+## Description
+
+
+[Briefly describe the vulnerability discovered.]
+
+
+## Steps to Reproduce
+Navigate to [URL].
+Log in or perform the necessary action.
+Click on [specific page or feature].
+Perform [specific action].
+Observe the vulnerability.
+
+
+## Supporting Evidence
+Screenshot 1: Initial Observation
+
+!Screenshot 1
+
+Screenshot 2: Vulnerability Demonstration
+
+!Screenshot 2
+
+
+## Business Impact
+Confidentiality: [Explain potential data exposure.]
+Integrity: [Explain potential unauthorized modification.]
+Availability: [Explain potential service disruption.]
+Business Risk: [Explain financial, operational, or reputational consequences.]
+
+
+## Remediation
+[Recommended security fix.]
+[Additional security control.]
+[Testing required to confirm the fix.]
+
+
+## References
+[Relevant OWASP documentation or security reference.]
