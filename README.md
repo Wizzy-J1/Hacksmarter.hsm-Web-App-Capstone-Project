@@ -17,8 +17,11 @@ Provide practical remediation recommendations.
 
 ## Risk Ratings
 **Critical (9.0-10.0)**: Authentication bypass, Admin API Key, SQL Injection, Stored XSS, File upload leading to RCE.
+
 **High (7.0-8.9)**: Path traversal
+
 **Medium (4.0-6.9)**: IDOR with sensitive data, Reflected XSS, Open redirect, Lack of rate limiting, Session fixation.
+
 **Low/Informational (0.1-3.9**): Missing HttpOnly flag, Server disclosure, Information disclosure, Display of generic error, Weak password policy, Session expiration, Email update functionality, Password update functionality, UI bypass, HTML injection
 
 ## Testing  Scope and Methodology
