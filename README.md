@@ -27,13 +27,21 @@ The assessment followed an OWASP-based methodology, incorporating manual testing
 The following activities were performed:
 
 1.**Reconnaissance**: Identifying application endpoints, technologies, and exposed resources.
+
 2.**Authentication Testing**: Assessing login, registration, password policies, and account management functionality.
+
 3.**Session Management Testing**: Evaluating session identifiers, cookie attributes, and session handling.
+
 4.**Authorization Testing**: Assessing access restrictions, forced browsing, and object-level authorization.
+
 5.**Input Validation Testing**: Evaluating SQL injection, XSS, and HTML injection.
+
 6.**File Upload Testing**: Reviewing file validation and server-side file handling.
+
 7.**Configuration Testing**: Identifying information disclosure and security misconfigurations.
+
 8.**Business Logic Testing**: Assessing application workflows, product availability, and account modification controls.
+
 9.**Evidence Collection**: Documenting findings using screenshots, HTTP requests, responses, and testing observations.
 
 
