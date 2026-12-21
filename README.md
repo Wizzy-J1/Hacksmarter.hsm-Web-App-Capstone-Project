@@ -29,7 +29,10 @@ Target domain: **http://hacksmarter.hsm**
 
 
 ## Tools Used
-Burp Suite
-Caido
-Nmap 
-Browser Developer Tools
+1.Burp Suite
+
+2.Caido
+
+3.Nmap 
+
+4.Browser Developer Tools
