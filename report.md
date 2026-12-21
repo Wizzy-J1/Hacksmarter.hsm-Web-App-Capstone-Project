@@ -11,9 +11,11 @@ Pinged the IP to check for connectivity, and the host is successfully up. I then
 
 
 
-Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open
+## Reconnaissance / Footprinting
+Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open. I also noticed that the HttpOnly flag was not set on the application's cookies. This is a security misconfiguration that could allow client-side scripts to access sensitive cookie information, potentially increasing the impact of a Cross-Site Scripting (XSS) attack.
 
-<img width="1126" height="690" alt="image" src="https://github.com/user-attachments/assets/0fb5f0c0-30de-44b5-8aa6-7e83769ff186" />
+<img width="914" height="712" alt="image" src="https://github.com/user-attachments/assets/0248fa95-472f-493b-969f-ef4091a34a48" />
+
 
 
 
@@ -40,7 +42,7 @@ Visiting the /test directory, i found this:
 <img width="953" height="378" alt="image" src="https://github.com/user-attachments/assets/40581584-9bef-4230-b30b-2492fbb86793" />
 
 
-## Information disclosure (Exposed CI/CD Build log)
+## 1.Information disclosure (Exposed CI/CD Build log)
 Clicking the build_log.txt directory, i discovered a Github actions build log which is publicly accessible under a /test directory on the production server. The log discloses internal deployment details, including commit metadata, author identity server file paths and the existence of additional, previously unknown domain.
 
 
@@ -53,6 +55,7 @@ Clicking the build_log.txt directory, i discovered a Github actions build log wh
 ## Supporting Evidence
 
 <img width="729" height="507" alt="image" src="https://github.com/user-attachments/assets/f1b52771-7254-49fe-99f7-dfb1e5a01da1" />
+
 
 ## Business Impact
 1. Reveals internal server file structure (/var/www/hacksmarter.hsm)
@@ -70,6 +73,9 @@ Clicking the build_log.txt directory, i discovered a Github actions build log wh
 3. Restrict or VPN-gate access to any development subdomains.
 
 
+
+## 2.Information disclosure (Exposed .gitignore file)
+The **.gitignore** file is publicly accessible at **/.gitignore**, revealing internal directory structure and file handling logic that should not be exposed to unathenticated users.
 
 
 
