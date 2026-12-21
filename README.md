@@ -15,6 +15,29 @@ Document findings with supporting evidence.
 Provide practical remediation recommendations.
 
 
+## ID	Vulnerability	OWASP Category	Severity
+W-001	Missing HttpOnly Cookie Attribute	A05 - Security Misconfiguration	Informational
+W-002	Apache Server Version Disclosure	A05 - Security Misconfiguration	Low
+W-003	Development Environment Information Disclosure	A05 - Security Misconfiguration	Low
+W-004	Session Fixation	A07 - Identification and Authentication Failures	Medium
+W-005	User Enumeration	A07 - Identification and Authentication Failures	Informational
+W-006	Weak Password Policy	A07 - Identification and Authentication Failures	Low
+W-007	Mass Registration and Lack of Rate Limiting	A07 - Identification and Authentication Failures	Medium
+W-008	Forced Browsing / Broken Access Control	A01 - Broken Access Control	Critical*
+W-009	Session Management Weakness	A07 - Identification and Authentication Failures	Low
+W-010	Email Change Without Current Email Verification	A07 - Identification and Authentication Failures	Low
+W-011	Password Change Without Current Password Verification	A07 - Identification and Authentication Failures	Low
+W-012	API Key Exposure Through URL Query String	A02 - Cryptographic Failures	Critical*
+W-013	Open Redirect	A01 - Broken Access Control	Medium
+W-014	Error-Based SQL Injection	A03 - Injection	Critical*
+W-015	Client-Side Restriction Bypass	A01 - Broken Access Control	Low
+W-016	Stored Cross-Site Scripting (XSS)	A03 - Injection	Critical*
+W-017	Reflected Cross-Site Scripting (XSS)	A03 - Injection	Medium
+W-018	Path Traversal	A01 - Broken Access Control	High
+W-019	HTML Injection	A03 - Injection	Low
+W-020	Insecure File Upload Leading to Remote Code Execution	A05 - Security Misconfiguration	Critical*
+W-021	Insecure Direct Object Reference (IDOR)	A01 - Broken Access Control	Medium
+
 ## Risk Ratings
 **Critical (9.0-10.0)**: Authentication bypass, Admin API Key, SQL Injection, Stored XSS, File upload leading to RCE.
 
