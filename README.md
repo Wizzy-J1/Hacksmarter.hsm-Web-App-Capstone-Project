@@ -1,9 +1,11 @@
 ## Executive Summary
-A web application penetration test was conducted on **hacksmarter.hsm** for **HackSmarter Organization** between 14th December, 2026 and 21st December, 2026. Testing was performed by **Abhulimen Wisdom**.
-The assessment covered authentication, authorization, input validation, session management, business logic, API security, and client-side controls. Testing followed the OWASP Testing Guide v4 and OWASP Top 10 frameworks.
+A web application penetration test was conducted on **hacksmarter.hsm** for **HackSmarter Organization** between **14th December, 2026** and **21st December, 2026**. Testing was performed by **Abhulimen Wisdom**.
+The assessment covered authentication, authorization, input validation, session management, business logic, API security, and client-side controls. Testing followed the OWASP Testing Guide (WSTG) and OWASP Top 10 frameworks.
 
 
-The assessment focuses on identifying, validating, documenting, and providing remediation recommendations for common web application security vulnerabilities through manual approaches.
+The assessment focuses on identifying, validating, documenting, and providing remediation recommendations for common web application security vulnerabilities through manual security testing and supported automated tools.
+
+A total of **21 security observations** were documented during the assessment.
 
 
 ## Objectives
@@ -24,7 +26,7 @@ Provide practical remediation recommendations.
 
 **Low/Informational (0.1-3.9**): Missing HttpOnly flag, Server disclosure, Information disclosure, Display of generic error, Weak password policy, Session expiration, Email update functionality, Password update functionality, UI bypass, HTML injection
 
-## Testing  Scope and Methodology
+## Assessment 
 Target domain: **http://hacksmarter.hsm**
 
 
