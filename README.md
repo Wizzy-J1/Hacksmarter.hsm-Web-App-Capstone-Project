@@ -26,7 +26,7 @@ The assessment followed an OWASP-based methodology, incorporating manual testing
 
 The following activities were performed:
 
-1.**Reconnaissance**: Identifying application endpoints, technologies, and exposed resources.
+1.**Reconnaissance**: Port scanning, identifying open application endpoints, technologies, and exposed resources.
 
 2.**Authentication Testing**: Assessing login, registration, password policies, and account management functionality.
 
