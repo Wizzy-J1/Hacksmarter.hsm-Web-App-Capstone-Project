@@ -5,7 +5,7 @@ The assessment covered authentication, authorization, input validation, session 
 
 The assessment focuses on identifying, validating, documenting, and providing remediation recommendations for common web application security vulnerabilities through manual security testing and supported automated tools.
 
-A total of **21 security observations** were documented during the assessment across several application security  areas.
+A total of **24 security observations** were documented during the assessment across several application security  areas.
 
 
 ## Objectives
