@@ -61,7 +61,7 @@ Clicking the build_log.txt directory, i discovered a Github actions build log wh
 
 ## Severity: Medium
 
-<br><br>
+<br>
 ## Steps to Reproduce
 1. Navigate to http://hacksmarter.hsm/test/build_log.txt
 
