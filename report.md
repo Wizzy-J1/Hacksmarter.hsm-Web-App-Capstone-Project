@@ -14,10 +14,20 @@ Pinged the IP to check for connectivity, and the host is successfully up. I then
 ## 1.Reconnaissance / Footprinting
 Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open. I also noticed that the HttpOnly flag was not set on the application's cookies. This is a security misconfiguration that could allow client-side scripts to access sensitive cookie information, potentially increasing the impact of a Cross-Site Scripting (XSS) attack.
 
+
+## Severity: Informational/Low
+
+
 <img width="914" height="712" alt="image" src="https://github.com/user-attachments/assets/0248fa95-472f-493b-969f-ef4091a34a48" />
 
 
+
 ## 2. Server Version disclosire
+
+
+## Severity: Informational/Low
+
+
 I used curl to fingerprint the application and discovered that it exposes its underlying server version. This is a Server Version Disclosure vulnerability.
 
 <img width="548" height="198" alt="image" src="https://github.com/user-attachments/assets/2de2ee8b-842c-4958-bc82-c6b911422a1e" />
@@ -41,8 +51,13 @@ Visiting the /test directory, i found this:
 <img width="953" height="378" alt="image" src="https://github.com/user-attachments/assets/40581584-9bef-4230-b30b-2492fbb86793" />
 
 
+
 ## 3.Information disclosure (Exposed CI/CD Build log)
 Clicking the build_log.txt directory, i discovered a Github actions build log which is publicly accessible under a /test directory on the production server. The log discloses internal deployment details, including commit metadata, author identity server file paths and the existence of additional, previously unknown domain.
+
+
+
+## Severity: Medium
 
 
 ## Steps to Reproduce
@@ -110,8 +125,12 @@ The **.gitignore** file is publicly accessible at **/.gitignore**, revealing int
 
 
 
-## 4. Exposed Development/Staging environment
+## 5. Exposed Development/Staging environment
 The subdomain dev.hacksmarter.hsm a publicly accessible development dashboard for the HackSmarter application.The environment explicitly warns against uploading real PII, confirming it is a non-production staging system, yet it is internet-facing with **Debug Mode** and **Display Errors** both enabled. These output the full **phpinfo()** page, exposing PHP version, server OS/kernel details, vuild configuration, internal file system path, etc.
+
+
+
+## Severity: High
 
 
 ## Steps to Reproduce
@@ -149,8 +168,12 @@ The subdomain dev.hacksmarter.hsm a publicly accessible development dashboard fo
 
 
 
-## 5.Session Fixation Vulnerability
+## 6.Session Fixation Vulnerability
 A Session Fixation vulnerability was identified in the application. The application does not properly invalidate or regenerate session identifiers during authentication. This could allow an attacker to trick a victim into using a session identifier known to the attacker, potentially allowing the attacker to gain unauthorized access to the victim's authenticated session.
+
+
+
+## Severity: Medium
 
 
 ## Steps to Reproduce
@@ -194,10 +217,12 @@ A Session Fixation vulnerability was identified in the application. The applicat
 
 
 
-## 6.Username Enumeration Vulnerability
+## 7.Username Enumeration Vulnerability
 During testing, I attempted to register using an existing username (wisdom). The application revealed that the username was already registered, allowing attackers to identify valid usernames through the registration process.
 
 
+
+## Severity: Information/Low
 
 
 ## Steps to Reproduce
@@ -232,6 +257,7 @@ During testing, I attempted to register using an existing username (wisdom). The
 
 4.May increase the risk of account compromise, phishing attempts, and loss of user trust.
 
+
 ## Remediation
 1.Use consistent, generic error messages during registration to avoid revealing whether a username exists.
 
@@ -243,8 +269,12 @@ During testing, I attempted to register using an existing username (wisdom). The
 
 
 
-## 7. Weak Password Policy Vulnerability
+## 8. Weak Password Policy Vulnerability
 During testing, I found that the application accepted a single-character password and returned a successful response. It also accepted weak passwords such as password2, indicating that proper password strength requirements are not enforced
+
+
+
+## Severity: Low
 
 
 ## Steps to Reproduce
@@ -288,8 +318,12 @@ During testing, I found that the application accepted a single-character passwor
 
 
 
-## 8. Mass registration/ Rate limitingvulnerability
+## 9. Mass registration/ Rate limitingvulnerability
 During testing, I assessed the registration form for missing rate limiting by submitting multiple registration attempts using valid account details. The responses also revealed that the application could disclose existing usernames, making username enumeration possible.
+
+
+
+## Severity: Medium
 
 
 ## Steps to Reproduce
@@ -339,8 +373,12 @@ During testing, I assessed the registration form for missing rate limiting by su
 
 
 
-## 9. 2FA Bypass via Broken Access Control (Forced Browsing)
+## 10. 2FA Bypass via Broken Access Control (Forced Browsing)
 During testing, I identified a potential 2FA bypass through broken access control. After unsuccessful attempts to bypass the verification code, I modified the endpoint from /reset_confirm.php to /profile.php and was able to access the user's profile without completing the required authentication process.
+
+
+
+## Severity: Critical
 
 
 ## Steps to Reproduce
@@ -392,10 +430,12 @@ During testing, I identified a potential 2FA bypass through broken access contro
 
 
 
-## 10. Missing Session Expiration on email change
+## 11. Missing Session Expiration on email change
 I identified a session expiration issue while changing the email address associated with the wisdom account. After updating the email, I intercepted and repeatedly resent the request, and the application continued accepting it without properly expiring or invalidating the session.
 
 
+
+## Severity: Low
 
 
 ## Steps to Reproduce
@@ -439,8 +479,12 @@ I identified a session expiration issue while changing the email address associa
 
 
 
-## 11. Missing Current Password Verification for Email and Password Changes
+## 12. Missing Current Password Verification for Email and Password Changes
 During testing, I found that the application allowed users to change their registered email address and password without requesting their current password. This could allow anyone with access to an active account session to modify sensitive account credentials without additional verification.
+
+
+
+## Severity:Low
 
 
 ## Steps to Reproduce
@@ -473,10 +517,14 @@ During testing, I found that the application allowed users to change their regis
 
 
 
-## 12. Exposure of Admin API Key in URL Query String
+## 13. Exposure of Admin API Key in URL Query String
 During testing, I intercepted a request in the profile section and discovered that an admin API key was exposed in the URL query string. Exposing sensitive API keys in URLs can lead to unauthorized access if they are captured in browser history, server logs, or other monitoring systems.
 
 **Important**: Since the key has been exposed, it should be revoked and replaced immediately. Avoid including the full key in your GitHub report; redact it.
+
+
+
+## Severity: Critical
 
 
 ## Steps to Reproduce
@@ -514,9 +562,12 @@ During testing, I intercepted a request in the profile section and discovered th
 
 
 
-## 13. Open redirect via login page
+## 14. Open redirect via login page
 I discovered that the application used a predictable redirect URL after login, allowing an attacker to manipulate the next destination and append a malicious website. This could redirect users to a fake login page designed to capture their credentials, potentially exposing administrator accounts.
 
+
+
+## Severity: Medium
 
 
 ## Steps to Reproduce
@@ -561,9 +612,12 @@ I discovered that the application used a predictable redirect URL after login, a
 
 
 
-## 14. SQL Injection (Error Based)
+## 15. SQL Injection (Error Based)
 During testing, I discovered that the search functionality was vulnerable to SQL injection due to improper input handling. By manipulating the search input, I was able to trigger database errors, identify the database version, and retrieve stored usernames and password hashes.
 
+
+
+## Severity: Critical
 
 
 ## Steps to Reproduce
@@ -660,8 +714,12 @@ During testing, I discovered that the search functionality was vulnerable to SQL
 
 
 
-## 15. Client-Side Access Control UI Bypass (Restricted Product Availability) Vulnerability
+## 16. Client-Side Access Control UI Bypass (Restricted Product Availability) Vulnerability
 I discovered that the restriction preventing Flipper Zero from being purchased was enforced on the client side. By removing the "Unavailable in your Area" message through the browser DevTools, I was able to make the product appear available for purchase. This indicates that the restriction is not properly enforced server-side, allowing users to bypass the intended availability control. Found this when i tried testing for SSRF vulnerability, after intercepting the request and viewing the response.
+
+
+
+## Severity: Low
 
 
 ## Steps to Reproduce
@@ -704,53 +762,13 @@ I discovered that the restriction preventing Flipper Zero from being purchased w
 
 
 
-## Description
 
-
-[Briefly describe the vulnerability discovered.]
-
-
-## Steps to Reproduce
-Navigate to [URL].
-Log in or perform the necessary action.
-Click on [specific page or feature].
-Perform [specific action].
-Observe the vulnerability.
-
-
-## Supporting Evidence
-Screenshot 1: Initial Observation
-
-Screenshot 2: Vulnerability Demonstration
-
-!Screenshot 2
-
-
-## Business Impact
-Confidentiality: [Explain potential data exposure.]
-Integrity: [Explain potential unauthorized modification.]
-Availability: [Explain potential service disruption.]
-Business Risk: [Explain financial, operational, or reputational consequences.]
-
-
-## Remediation
-[Recommended security fix.]
-[Additional security control.]
-[Testing required to confirm the fix.]
-
-
-
-Vulnerability Reports
- 
- Vulnerability Title
-
-[Enter vulnerability name]
-
-
-## 16. HTML Injection Vulnerability in Sticky Keys vs Accessibility Community Forum
+## 17. HTML Injection Vulnerability in Sticky Keys vs Accessibility Community Forum
 While exploring the functionality of the web app,  I discovered an HTML Injection vulnerability in the Sticky Keys vs Accessibility community forum. The application failed to properly sanitize user input, allowing basic HTML elements to be injected and rendered in the forum content.
 
 
+
+## Severity: Low
 
 
 ## Steps to Reproduce
@@ -788,8 +806,12 @@ While exploring the functionality of the web app,  I discovered an HTML Injectio
 
 
 
-## 17. Reflected XSS Vulnerability on Reply functionality
+## 18. Reflected XSS Vulnerability on Reply functionality
 During testing, I discovered a Reflected XSS vulnerability in the reply functionality. The application failed to properly sanitize user input, allowing injected scripts to be reflected in the response and executed in the browser.
+
+
+
+## Severity: Medium
 
 
 ## Steps to Reproduce
@@ -823,9 +845,12 @@ During testing, I discovered a Reflected XSS vulnerability in the reply function
 
 
 
-## 18. Stored (XSS) in Reply Functionality
+## 19. Stored (XSS) in Reply Functionality
 Since user input wasn't sanitized, i decided to test for stored XSS and i discovered a Stored XSS vulnerability in the reply functionality. The application failed to properly sanitize submitted input, allowing malicious scripts to be saved and executed whenever other users view the affected reply. Through this, i escalated my privilege from User to Admin.
 
+
+
+## Severity: Critical
 
 
 ## Steps to Reproduce
@@ -878,8 +903,12 @@ Since user input wasn't sanitized, i decided to test for stored XSS and i discov
 
 
 
-## 19. Path Traversal Vulnerability via Language parameter
+## 20. Path Traversal Vulnerability via Language parameter
 During testing, I discovered a Path Traversal vulnerability in the application's language parameter. By fuzzing the parameter with traversal payloads, I identified that the application did not properly validate file path inputs, potentially allowing access to files outside the intended directory.
+
+
+
+## Severity: High
 
 
 ## Steps to Reproduce
@@ -926,9 +955,12 @@ During testing, I discovered a Path Traversal vulnerability in the application's
 
 
 
-## 20. Unrestricted File Upload Leading to Remote Code Execution (RCE)
+## 21. Unrestricted File Upload Leading to Remote Code Execution (RCE)
  I discovered an unrestricted file upload vulnerability in the admin profile functionality. The application failed to properly validate uploaded files, allowing me to manipulate a valid PNG file, modify its contents and extension, and upload it as a PHP file. This resulted in successful RCE on the server.
 
+
+
+## Severity: Critical
 
 
 ## Steps to Reproduce
@@ -975,8 +1007,12 @@ During testing, I discovered a Path Traversal vulnerability in the application's
 
 
 
-## 21.Insecure Direct Object Reference (IDOR) Vulnerability leading Access to Unpublished Products
+## 22.Insecure Direct Object Reference (IDOR) Vulnerability leading Access to Unpublished Products
 During testing, I discovered an IDOR vulnerability in the product page. By modifying the predictable id parameter in **/product.php?id=5** to **id=6**, I was able to access an unpublished product as a low-privileged user. The application relied on frontend restrictions without properly enforcing authorization on the backend. I was also able to place an order for the unreleased product, confirming that the restriction could be bypassed beyond simply viewing the product.
+
+
+
+## Severity: Medium
 
 
 
