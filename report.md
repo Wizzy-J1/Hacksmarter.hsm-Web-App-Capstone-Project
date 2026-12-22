@@ -774,7 +774,7 @@ While exploring the functionality of the web app,  I discovered an HTML Injectio
 ## Steps to Reproduce
 1.Navigate to the Sticky Keys vs Accessibility community forum.
 
-2.Enter the HTML payload <h1>hello</h1> in the user input field and submit it.
+2.Enter the HTML payload in the user input field and submit it.
 
 3.Observe that the application renders the input as large, bold text instead of displaying it as plain text, confirming HTML injection.
 
@@ -970,7 +970,7 @@ During testing, I discovered a Path Traversal vulnerability in the application's
 
 3.Visit the uploaded image URL in the browser and observe the file storage path (/uploads/logos/sushi.png).
 
-4.Further testing revealed that the upload validation could be bypassed, allowing me to delete most of the magic bytes, changing the extension of the file name from **.png** to **.php******  and append PHP payload (**<?php system($_GET['cmd']); ?>**).
+4.Further testing revealed that the upload validation could be bypassed, allowing me to delete most of the magic bytes, changing the extension of the file name from **.png** to **.php******  and append PHP payload as seen in line **30**.
 
 5.Confirm that the uploaded file was accessible through the application, viewed the logo, changed the extension and appended **?cmd=whoami** and it was successfully executed.
 
