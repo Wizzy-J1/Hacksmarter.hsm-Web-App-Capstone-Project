@@ -5,13 +5,20 @@ Here, credentials were given both as a low-level user (User) and high-level user
 
 
 <br><br>
+
+
 Pinged the IP to check for connectivity, and the host is successfully up. I then added the domain name to my **/etc/host** file so that it resolves whenever i type it.
 
 <img width="583" height="183" alt="image" src="https://github.com/user-attachments/assets/79a8036c-ca4b-4403-8a6c-ddf87c8bf3b6" />
 
+
 <br><br>
+
+
 ## 1.Reconnaissance / Footprinting
 Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open. I also noticed that the HttpOnly flag was not set on the application's cookies. This is a security misconfiguration that could allow client-side scripts to access sensitive cookie information, potentially increasing the impact of a Cross-Site Scripting (XSS) attack.
+
+<br><br>
 
 
 ## Severity: Informational/Low
@@ -20,14 +27,16 @@ Performed port scanning using rustscan on the IP and discovered only ports 22 an
 <img width="914" height="712" alt="image" src="https://github.com/user-attachments/assets/0248fa95-472f-493b-969f-ef4091a34a48" />
 
 
+<br><br>
+
 
 ## 2. Server Version disclosure
+I used curl to fingerprint the application and discovered that it exposes its underlying server version. This is a Server Version Disclosure vulnerability.
 
 
 ## Severity: Informational/Low
 
-
-I used curl to fingerprint the application and discovered that it exposes its underlying server version. This is a Server Version Disclosure vulnerability.
+<br><br>
 
 <img width="548" height="198" alt="image" src="https://github.com/user-attachments/assets/2de2ee8b-842c-4958-bc82-c6b911422a1e" />
 
