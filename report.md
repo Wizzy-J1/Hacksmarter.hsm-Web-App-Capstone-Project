@@ -393,7 +393,7 @@ During testing, I identified a potential 2FA bypass through broken access contro
 
 4.Code failed as it's invalid
 
-5.Now, log in using the test account (wisdom), intercept the request and navigate to the profile page, and observe the /profile.php endpoint.
+5.Now, log in using the test account (wisdom), intercept the request and navigate to the profile page, and observe the **/profile.php** endpoint.
 
 6.Log out and initiate the Forgot Password process. Observe that the application creates a session before 2FA verification.
 
