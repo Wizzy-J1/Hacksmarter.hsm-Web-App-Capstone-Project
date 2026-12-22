@@ -20,7 +20,6 @@ Performed port scanning using rustscan on the IP and discovered only ports 22 an
 
 <br><br>
 
-
 ## Severity: Informational/Low
 
 
