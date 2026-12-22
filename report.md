@@ -22,7 +22,7 @@ Performed port scanning using rustscan on the IP and discovered only ports 22 an
 
 
 
-## 2. Server Version disclosire
+## 2. Server Version disclosure
 
 
 ## Severity: Informational/Low
