@@ -321,10 +321,10 @@ During testing, I found that the application accepted a single-character passwor
 
 
 
-## 9. Mass registration/ Rate limitingvulnerability
+## 9. Mass registration/ Rate limiting Vulnerability
 During testing, I assessed the registration form for missing rate limiting by submitting multiple registration attempts using valid account details. The responses also revealed that the application could disclose existing usernames, making username enumeration possible.
 
-<br><br>
+
 
 ## Severity: Medium
 
