@@ -31,29 +31,28 @@ I used curl to fingerprint the application and discovered that it exposes its un
 
 ## Severity: Informational/Low
 
-<br><br>
 
 <img width="548" height="198" alt="image" src="https://github.com/user-attachments/assets/2de2ee8b-842c-4958-bc82-c6b911422a1e" />
 
-
+<br><br>
 
 I also used Wappalyzer as an alternative tool to fingerprint the application. The scan revealed the server name and version, the underlying operating system (Debian-based), and the programming language used to build the application (PHP).
 
 <img width="1911" height="843" alt="image" src="https://github.com/user-attachments/assets/5d7a04f4-3da3-412b-94f6-f7bae2b00601" />
 
-
+<br><br>
 
 Performed directory brute forcing to uncover hidden directories and found some using dirsearch.
 
 <img width="876" height="722" alt="image" src="https://github.com/user-attachments/assets/0465057f-9601-4220-95a3-b58077cb8c9f" />
 
-
+<br><br>
 
 Visiting the /test directory, i found this:
 
 <img width="953" height="378" alt="image" src="https://github.com/user-attachments/assets/40581584-9bef-4230-b30b-2492fbb86793" />
 
-
+<br><br>
 
 ## 3.Information disclosure (Exposed CI/CD Build log)
 Clicking the build_log.txt directory, i discovered a Github actions build log which is publicly accessible under a /test directory on the production server. The log discloses internal deployment details, including commit metadata, author identity server file paths and the existence of additional, previously unknown domain.
@@ -62,7 +61,7 @@ Clicking the build_log.txt directory, i discovered a Github actions build log wh
 
 ## Severity: Medium
 
-
+<br><br>
 ## Steps to Reproduce
 1. Navigate to http://hacksmarter.hsm/test/build_log.txt
 
