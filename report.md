@@ -93,6 +93,7 @@ Clicking the build_log.txt directory, i discovered a Github actions build log wh
 ## 4.Information disclosure (Exposed .gitignore file)
 The **.gitignore** file is publicly accessible at **/.gitignore**, revealing internal directory structure and file handling logic that should not be exposed to unathenticated users.
 
+## Severity: Low
 
 ## Steps to Reproduce
 1. Navigate to http://hacksmarter.hsm/.gitignore
