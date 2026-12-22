@@ -15,7 +15,7 @@ Pinged the IP to check for connectivity, and the host is successfully up. I then
 
 ## 1.Reconnaissance / Footprinting
 Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open. I also noticed that the HttpOnly flag was not set on the application's cookies. This is a security misconfiguration that could allow client-side scripts to access sensitive cookie information, potentially increasing the impact of a Cross-Site Scripting (XSS) attack.
-<br><br>
+
 ## Severity: Informational/Low
 
 
