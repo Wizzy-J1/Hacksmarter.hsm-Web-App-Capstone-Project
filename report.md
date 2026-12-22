@@ -48,14 +48,14 @@ Performed directory brute forcing to uncover hidden directories and found some u
 
 <br><br>
 
-Visiting the /test directory, i found this:
+Visiting the **/test** directory, i found this:
 
 <img width="953" height="378" alt="image" src="https://github.com/user-attachments/assets/40581584-9bef-4230-b30b-2492fbb86793" />
 
 <br><br>
 
 ## 3.Information disclosure (Exposed CI/CD Build log)
-Clicking the build_log.txt directory, i discovered a Github actions build log which is publicly accessible under a /test directory on the production server. The log discloses internal deployment details, including commit metadata, author identity server file paths and the existence of additional, previously unknown domain.
+Clicking the **build_log.txt** directory, i discovered a Github actions build log which is publicly accessible under a /test directory on the production server. The log discloses internal deployment details, including commit metadata, author identity server file paths and the existence of additional, previously unknown domain.
 
 
 
@@ -143,7 +143,7 @@ The subdomain dev.hacksmarter.hsm a publicly accessible development dashboard fo
 
 3. Observe the **Development dashboard** , debug banner and developer notes
 
-4. Click the phpinfo() and observe the full PHP configuration table.
+4. Click the **phpinfo()** and observe the full PHP configuration table.
 
 
 ## Supporting Evidence
