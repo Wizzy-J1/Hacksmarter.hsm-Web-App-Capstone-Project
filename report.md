@@ -4,13 +4,12 @@ Here, credentials were given both as a low-level user (User) and high-level user
 <img width="1021" height="641" alt="image" src="https://github.com/user-attachments/assets/6f3becf0-58d8-4bf9-8f14-05bc68b6c18c" />
 
 
-
+<br><br>
 Pinged the IP to check for connectivity, and the host is successfully up. I then added the domain name to my **/etc/host** file so that it resolves whenever i type it.
 
 <img width="583" height="183" alt="image" src="https://github.com/user-attachments/assets/79a8036c-ca4b-4403-8a6c-ddf87c8bf3b6" />
 
-
-
+<br><br>
 ## 1.Reconnaissance / Footprinting
 Performed port scanning using rustscan on the IP and discovered only ports 22 and 80 are open. I also noticed that the HttpOnly flag was not set on the application's cookies. This is a security misconfiguration that could allow client-side scripts to access sensitive cookie information, potentially increasing the impact of a Cross-Site Scripting (XSS) attack.
 
