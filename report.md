@@ -391,7 +391,7 @@ During testing, I identified a potential 2FA bypass through broken access contro
 
 3.Input a random 4-digit code
 
-4. Code failed as it's invalid
+4.Code failed as it's invalid
 
 5.Now, log in using the test account (wisdom), intercept the request and navigate to the profile page, and observe the /profile.php endpoint.
 
