@@ -287,7 +287,7 @@ During testing, I found that the application accepted a single-character passwor
 
 3.Send the request to Repeater and modify the username and password.
 
-4.Replace the password with a single character.
+4.Replace the password with a single character (**"a"**).
 
 5.Forward the request and observe that the server returns a 200 OK response, accepting the weak password
 
